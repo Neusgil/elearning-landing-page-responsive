@@ -5,6 +5,9 @@
 // ======================================================
 
 .header {
+  position: relative;
+  z-index: 10;
+
   padding: 16px 16px 0;
 
   &__container {
@@ -12,6 +15,7 @@
     align-items: center;
     justify-content: space-between;
 
+    width: 100%;
     max-width: 1110px;
     margin: 0 auto;
   }
@@ -39,10 +43,6 @@
 @include m.tablet {
   .header {
     padding: 24px 40px 0;
-
-    &__container {
-      max-width: 688px;
-    }
   }
 }
 
@@ -52,16 +52,11 @@
 
 @include m.desktop {
   .header {
-    padding: 24px 0 0;
-
-    &__container {
-      width: 1110px;
-      max-width: none;
-      margin: 0 auto;
-    }
+    padding: 24px 40px 0;
 
     // ==============================
     // LOGO
+    // Figma: 111.17 × 27.68px
     // ==============================
 
     &__logo {
