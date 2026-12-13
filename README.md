@@ -4,9 +4,13 @@ Responsive landing page developed from a Figma design as part of my frontend dev
 
 The project follows a **mobile-first approach** and reproduces the supplied designs for mobile, tablet and desktop, including responsive layouts and interactive hover states.
 
+## Preview
+
+![Skilled E-learning Landing Page Preview](./imagenweb_desktop.png)
+
 ## Live Demo
 
-🌐 [View Live Demo](https://neusgil.github.io/proyecto6-elearnig-landing-page-responsive/)
+🌐 [View Live Demo](https://neusgil.github.io/elearning-landing-page-responsive/)
 
 The live version allows you to explore the responsive layout and interactive hover states across desktop, tablet and mobile.
 
@@ -44,7 +48,7 @@ The base styles correspond to the mobile version.
 ## Project structure
 
 ```text
-proyecto6-elearnig-landing-page-responsive/
+elearning-landing-page-responsive/
 │
 ├── public/
 │   └── img/
@@ -105,6 +109,6 @@ This project helped me practice:
 
 ## Author
 
-**María Nieves**
+**Neus Gil**
 
 GitHub: **Neusgil**
