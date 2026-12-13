@@ -6,16 +6,31 @@
 // ======================================================
 
 .hero {
-  padding: 38px 16px 0;
+  position: relative;
+  z-index: 1;
+
+  padding: 38px 16px 66px;
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    width: 100%;
+    max-width: 1110px;
+    margin: 0 auto;
+  }
 
   // ==============================
   // CONTENT
   // ==============================
 
   &__content {
+    position: relative;
+    z-index: 5;
+
     width: 100%;
-    max-width: 343px;
-    margin: 0 auto;
+    max-width: 480px;
   }
 
   &__title {
@@ -23,7 +38,7 @@
 
     color: v.$color-navy;
 
-    font-size: 40px;
+    font-size: clamp(32px, 9.5vw, 40px);
     font-weight: 800;
     line-height: 1.25;
   }
@@ -45,34 +60,37 @@
 
   // ==============================
   // VISUAL
-  // Figma: Group 9 = 327 × 301
+  // Figma Mobile: 327 × 301
   // ==============================
 
   &__visual {
     position: relative;
 
-    width: 327px;
+    width: min(327px, 100%);
     height: 301px;
-    margin: 47px auto 66px;
+    margin: 46px auto 0;
   }
 
   // ==============================
   // CIRCLE
-  // Figma: 253 × 253
+  // Figma Mobile: 253 × 253
   // ==============================
 
   &__circle {
     position: absolute;
+    z-index: 1;
     top: 24px;
-    left: 37px;
+    left: 50%;
 
-    width: 253px;
-    height: 253px;
+    width: min(253px, 78%);
+    aspect-ratio: 1 / 1;
 
     overflow: hidden;
 
     border-radius: 50%;
     background: v.$gradient-primary;
+
+    transform: translateX(-50%);
   }
 
   // ==============================
@@ -84,7 +102,7 @@
     left: 50%;
     bottom: 0;
 
-    width: 239px;
+    width: 95%;
     max-width: none;
     height: auto;
 
@@ -97,15 +115,19 @@
 
   &__stat {
     position: absolute;
-    z-index: 2;
+    z-index: 3;
 
     display: flex;
     flex-direction: column;
     justify-content: center;
 
+    padding: 16px 20px;
+
     border-radius: 10px;
     background: v.$color-white;
     box-shadow: 0 20px 40px rgba(6, 22, 141, 0.12);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 
     span {
       margin-bottom: 2px;
@@ -126,40 +148,43 @@
     }
 
     // Members
-    // Figma: 105 × 100
+    // Figma Mobile/Tablet: 105 × 100
 
     &--members {
       top: 0;
       right: 0;
 
-      width: 105px;
+      min-width: 105px;
       height: 100px;
-      padding-left: 20px;
     }
 
     // Course hours
-    // Figma: 155 × 100
+    // Figma Mobile/Tablet: 155 × 100
 
     &--hours {
       bottom: 0;
       left: 0;
 
-      width: 155px;
+      min-width: 155px;
       height: 100px;
-      padding-left: 20px;
     }
   }
 }
 
 // ======================================================
-// HERO - TABLET
+// HERO - TABLET (768px – 1023px)
 // ======================================================
 
 @include m.tablet {
   .hero {
-    position: relative;
+    padding: 64px 40px 104px;
 
-    padding: 99px 40px 0;
+    &__container {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      align-items: center;
+      gap: 24px;
+    }
 
     // ==============================
     // CONTENT
@@ -171,7 +196,6 @@
     }
 
     &__title {
-      width: 326px;
       margin-bottom: 25px;
 
       font-size: 40px;
@@ -179,13 +203,7 @@
     }
 
     &__description {
-      width: 398px;
       margin-bottom: 24px;
-    }
-
-    &__content .button--primary {
-      width: 167px;
-      height: 56px;
     }
 
     // ==============================
@@ -193,15 +211,11 @@
     // ==============================
 
     &__visual {
-      position: absolute;
-      top: 0;
-      left: 425px;
+      width: 310px;
+      height: 430px;
+      margin: 0 0 0 auto;
 
-      width: 640px;
-      height: 640px;
-      margin: 0;
-
-      // Diagonal gradient band
+      // Diagonal gradient band anchored cleanly behind woman & header button
 
       &::before {
         content: "";
@@ -209,147 +223,11 @@
         position: absolute;
         z-index: 0;
 
-        top: -188.41px;
-        left: 212.45px;
+        top: -255px;
+        left: 205px;
 
-        width: 216.54px;
-        height: 688.56px;
-
-        border-radius: 158.5px;
-        background: v.$gradient-secondary;
-
-        transform: rotate(45deg);
-      }
-    }
-
-    // ==============================
-    // WOMAN CAPSULE
-    // ==============================
-
-    &__circle {
-      z-index: 1;
-
-      top: 49.77px;
-      left: 45.31px;
-
-      width: 216.54px;
-      height: 382.53px;
-
-      border-radius: 158.5px;
-    }
-
-    &__image {
-      left: auto;
-      right: 0;
-      bottom: 0;
-
-      width: 238.72px;
-      max-width: none;
-      height: 329.93px;
-
-      object-fit: contain;
-      transform: none;
-    }
-
-    // ==============================
-    // STAT CARDS
-    // ==============================
-
-    &__stat {
-      z-index: 2;
-    }
-
-    &__stat--members {
-      top: 36px;
-      left: 208px;
-      right: auto;
-    }
-
-    &__stat--hours {
-      top: 370px;
-      bottom: auto;
-      left: 0;
-    }
-  }
-}
-
-// ======================================================
-// HERO - DESKTOP
-// ======================================================
-
-@include m.desktop {
-  .hero {
-    position: relative;
-
-    padding: 172px 0 0;
-
-    // ==============================
-    // CONTENT
-    // ==============================
-
-    &__content {
-      position: relative;
-      z-index: 5;
-
-      width: 457px;
-      max-width: none;
-      margin-left: 165px;
-    }
-
-    &__title {
-      width: 457px;
-      margin-bottom: 29px;
-
-      font-size: 56px;
-      font-weight: 800;
-      line-height: 71.5px;
-    }
-
-    &__description {
-      width: 445px;
-      margin-bottom: 40px;
-
-      font-size: 18px;
-      font-weight: 400;
-      line-height: 28px;
-    }
-
-    &__content .button--primary {
-      width: 167px;
-      height: 63px;
-
-      font-size: 18px;
-      font-weight: 700;
-      line-height: 28px;
-    }
-
-    // ==============================
-    // VISUAL
-    // ==============================
-
-    &__visual {
-      position: absolute;
-      z-index: 1;
-
-      top: 0;
-      left: 0;
-
-      width: 1440px;
-      height: 937px;
-      margin: 0;
-
-      // Diagonal gradient band
-
-      &::before {
-        content: "";
-
-        position: absolute;
-
-        top: -261.68px;
-        left: 1148.68px;
-
-        width: 317px;
-        height: 1008px;
+        width: 216px;
+        height: 688px;
 
         border-radius: 158.5px;
         background: v.$gradient-secondary;
@@ -366,54 +244,124 @@
     // ==============================
 
     &__circle {
-      position: absolute;
-      z-index: 1;
+      top: 24px;
+      left: 46px;
 
-      top: 87px;
-      left: 904px;
-
-      width: 317px;
-      height: 560px;
-
-      overflow: hidden;
+      width: 216.54px;
+      height: 382.53px;
+      aspect-ratio: auto;
 
       border-radius: 158.5px;
-      background: v.$gradient-primary;
+      transform: none;
     }
 
-    // ==============================
-    // WOMAN
-    // ==============================
-
     &__image {
-      position: absolute;
+      left: auto;
+      right: 0;
+      bottom: 0;
 
-      top: 77px;
-      left: -32.74px;
-      right: auto;
-      bottom: auto;
-
-      width: 349.47px;
-      height: 483px;
-      max-width: none;
+      width: 238.72px;
+      height: 329.93px;
 
       object-fit: contain;
       transform: none;
     }
 
     // ==============================
-    // STAT CARDS - DESKTOP
+    // STAT CARDS
     // ==============================
 
+    &__stat--members {
+      top: 10px;
+      right: 0;
+      left: auto;
+    }
+
+    &__stat--hours {
+      bottom: 6px;
+      left: 0;
+      top: auto;
+    }
+  }
+}
+
+// ======================================================
+// HERO - LAPTOP (1024px – 1199px)
+// ======================================================
+
+@include m.laptop {
+  .hero {
+    padding: 76px 40px 128px;
+
+    &__container {
+      grid-template-columns: minmax(0, 457px) minmax(0, 1fr);
+      gap: 32px;
+    }
+
+    &__content {
+      max-width: 457px;
+    }
+
+    &__title {
+      font-size: clamp(44px, 4.4vw, 56px);
+      line-height: 1.25;
+      margin-bottom: 29px;
+    }
+
+    &__description {
+      max-width: 445px;
+      margin-bottom: 40px;
+
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 28px;
+    }
+
+    &__content .button--primary {
+      width: 167px;
+      height: 63px;
+
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 28px;
+    }
+
+    &__visual {
+      width: 100%;
+      max-width: 450px;
+      height: 520px;
+
+      &::before {
+        top: -335px;
+        left: 310px;
+
+        width: 290px;
+        height: 920px;
+      }
+    }
+
+    &__circle {
+      top: 0;
+      left: 50%;
+
+      width: 295px;
+      height: 520px;
+
+      transform: translateX(-50%);
+    }
+
+    &__image {
+      top: 72px;
+      left: -30px;
+      right: auto;
+      bottom: auto;
+
+      width: 325px;
+      height: 448px;
+    }
+
     &__stat {
-      z-index: 3;
-
-      opacity: 0;
-      visibility: hidden;
-
-      pointer-events: none;
-
-      transition: opacity 0.2s ease, visibility 0.2s ease;
+      padding: 20px 24px;
 
       span {
         margin-bottom: 0;
@@ -424,58 +372,96 @@
       }
 
       strong {
-        font-size: 40px;
+        font-size: 36px;
         font-weight: 800;
         line-height: 40px;
       }
+
+      &--members {
+        top: 96px;
+        right: 0;
+
+        width: 148px;
+        height: 114px;
+      }
+
+      &--hours {
+        bottom: 72px;
+        left: 0;
+
+        width: 190px;
+        height: 114px;
+      }
     }
 
-    // Members
-    // Figma Desktop: 155 × 120
-    // Página: x = 1184 / y = 270
-    // Hero comienza en y = 80 -> top = 190
+    &__visual:hover &__stat {
+      transform: translateY(-4px);
+      box-shadow: 0 28px 48px rgba(6, 22, 141, 0.16);
+    }
+  }
+}
 
-    &__stat--members {
-      top: 190px;
-      left: 1184px;
-      right: auto;
-      bottom: auto;
+// ======================================================
+// HERO - DESKTOP (1200px+)
+// ======================================================
 
-      width: 155px;
-      height: 120px;
+@include m.desktop {
+  .hero {
+    padding: 88px 40px 152px;
 
-      padding-left: 24px;
+    &__title {
+      font-size: 56px;
+      line-height: 70px;
     }
 
-    // Course hours
-    // Figma Desktop: 199 × 120
-    // Página: x = 784 / y = 509
-    // Hero comienza en y = 80 -> top = 429
+    &__visual {
+      max-width: 472px;
+      height: 560px;
 
-    &__stat--hours {
-      top: 429px;
-      left: 784px;
-      right: auto;
-      bottom: auto;
+      // Diagonal gradient band
 
-      width: 199px;
-      height: 120px;
+      &::before {
+        top: -365px;
+        left: 345px;
 
-      padding-left: 24px;
+        width: 317px;
+        height: 1008px;
+      }
     }
 
-    // ==============================
-    // STAT CARDS - HOVER
-    // ==============================
+    &__circle {
+      width: 317px;
+      height: 560px;
+    }
 
-    // Al pasar por encima de la mujer aparecen
-    // las dos tarjetas informativas.
-    // No son elementos clicables.
+    &__image {
+      top: 77px;
+      left: -32.74px;
 
-    &__circle:hover ~ &__stat--members,
-    &__circle:hover ~ &__stat--hours {
-      opacity: 1;
-      visibility: visible;
+      width: 349.47px;
+      height: 483px;
+    }
+
+    &__stat {
+      strong {
+        font-size: 40px;
+      }
+
+      &--members {
+        top: 106px;
+        right: 0;
+
+        width: 155px;
+        height: 120px;
+      }
+
+      &--hours {
+        bottom: 84px;
+        left: 0;
+
+        width: 199px;
+        height: 120px;
+      }
     }
   }
 }

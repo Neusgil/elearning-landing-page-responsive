@@ -40,6 +40,7 @@ The live version allows you to explore the responsive layout and interactive hov
 
 ```scss
 $breakpoint-tablet: 768px;
+$breakpoint-laptop: 1024px;
 $breakpoint-desktop: 1200px;
 ```
 
@@ -90,7 +91,7 @@ The desktop version includes hover states based on the Figma design:
 - Hero CTA changes appearance on hover
 - Footer CTA changes appearance on hover
 - Course links change to a lighter pink
-- Statistics cards appear when hovering over the hero image
+- Statistics cards remain visible across all viewports (faithful to Figma) with a subtle hover elevation on desktop
 
 ## What I practiced
 
